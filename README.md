@@ -125,4 +125,29 @@ The colorization model was evaluated after **50 epochs** of training on the **Se
 
 | Original SAR Input | Colorized Output | Classification Result |
 |------------------|----------------|----------------------|
-| ![SAR Input](images/sar_input.png) | ![Colorized Output](images/colorized_output.png) | **Grassland (99.7%)** |
+| ![SAR Input](images/sar_input.png) | ![Colorized Output](images/colorized_output.png) | **Urban (99.7%)** |
+
+## 🤝 Contributing
+
+Contributions are welcome! Please follow these steps:
+
+1. Fork the repository.  
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`).  
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`).  
+4. Push to the branch (`git push origin feature/AmazingFeature`).  
+5. Open a Pull Request.
+
+---
+
+## 📝 License
+
+Distributed under the **MIT License**. See `LICENSE` for more information.
+
+---
+
+## 👤 Author
+
+**Sarthak Meher**
+
+- [GitHub](https://github.com/SarthakMeher19)
+- [LinkedIn](https://www.linkedin.com/in/sarthak-meher/)
