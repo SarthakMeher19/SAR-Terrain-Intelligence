@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+
+@theme {
+  /* This is the correct v4 syntax for defining a new custom color */
+  --color-neutral-970: #121212;
+}
+
+body {
+  /* This class will now work correctly */
+  @apply bg-neutral-970;
+}

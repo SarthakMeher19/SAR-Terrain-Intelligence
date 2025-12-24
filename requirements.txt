@@ -1,0 +1,18 @@
+# Deep Learning & Image Processing
+tensorflow>=2.10.0
+keras>=2.10.0
+numpy
+opencv-python
+pillow
+lpips
+
+# Backend API
+Flask
+Flask-CORS
+python-dotenv
+
+# Utilities
+matplotlib
+scikit-image
+requests
+tqdm

@@ -1,0 +1,53 @@
+# --- Dependencies & Environments ---
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+anaconda_projects/
+
+# --- IDEs & Editors ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Jupyter Notebooks ---
+.ipynb_checkpoints/
+.virtual_documents/
+
+# --- React/Vite (Frontend) ---
+client/dist/
+client/.vite/
+client/*.log
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# --- Flask (Backend) ---
+instance/
+.webassets-cache
+.env
+
+# --- Project Specific (Large Files & Data) ---
+# Ignore the large datasets
+model/data/
+model/src/.ipynb_checkpoints/
+
+# Ignore large trained model files (downloaded separately)
+server/models/*.keras
+server/models/*.h5
+checkpoints/
+Keras/
+
+# Ignore generated outputs and user uploads
+server/outputs/*
+server/uploads/*
+!server/outputs/.gitkeep
+!server/uploads/.gitkeep
+
+# Ignore large assets if strictly not needed (optional)
+assets/
