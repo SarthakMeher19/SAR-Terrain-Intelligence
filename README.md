@@ -88,10 +88,15 @@ pip install -r requirements.txt
 cd server
 echo "CORS_ORIGIN=http://localhost:3000" > .env
 ```
-⚠️ Important: The model files are too large for GitHub.
-Please download generator_epoch_50.keras and classification.keras from
-https://drive.google.com/drive/folders/1S2JegTj9M-TdvmLkPkOhdvlvco_ZfaHt?usp=drive_link 
-and place them in the server/models/ directory.
+⚠️ **Important**
+
+Model files are too large for GitHub. Download them from:  
+🔗 https://drive.google.com/drive/folders/1S2JegTj9M-TdvmLkPkOhdvlvco_ZfaHt?usp=sharing
+
+Place the following files in the `server/models/` directory:
+
+- `generator_epoch_50.keras`
+- `classification.keras`
 
 Run the server:
 ```bash
@@ -148,3 +153,15 @@ Contributions are welcome! Please follow these steps:
 Distributed under the **MIT License**. See `LICENSE` for more information.
 
 ---
+
+## 👤 Authors
+
+- **Sarthak Meher**  
+  GitHub: https://github.com/SarthakMeher19  
+  LinkedIn: https://www.linkedin.com/in/sarthak-meher/
+
+- **Tanvi Kamath**
+
+- **Pratham Jain**
+
+- **Tia Shah**
