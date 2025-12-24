@@ -44,7 +44,7 @@ The system consists of two distinct deep learning models served via a unified AP
 ## 📂 Project Structure
 
 ```text
-SAR Image Classification & Colorization/
+SAR-Terrain-Intelligence/
 ├── assets/                 # General project assets
 ├── checkpoints/            # Saved model checkpoints during training
 ├── client/                 # React Frontend Application
@@ -77,7 +77,7 @@ SAR Image Classification & Colorization/
 ### 1. Clone the Repository
 
 ```bash
-git clone [https://github.com/SarthakMeher19/SAR-Terrain-Intelligence.git](https://github.com/SarthakMeher19/SAR-Terrain-Intelligence.git)
+git clone https://github.com/SarthakMeher19/SAR-Terrain-Intelligence.git
 cd SAR-Terrain-Intelligence
 ```
 ### 2. Backend Setup
