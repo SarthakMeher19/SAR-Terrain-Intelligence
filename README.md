@@ -63,6 +63,7 @@ SAR Image Classification & Colorization/
 │   ├── models/             # Production .keras model files
 │   ├── outputs/            # Generated colorized images
 │   └── uploads/            # Temporary storage for user uploaded files
+├── images/                 # README screenshots (SAR input & outputs)
 └── README.md               # Project Documentation
 ```
 ## ⚙️ Installation & Setup
@@ -83,11 +84,14 @@ cd SAR-Terrain-Intelligence
 
 Navigate to the server directory and set up the Python environment.
 ```bash
-git clone [https://github.com/SarthakMeher19/SAR-Terrain-Intelligence.git](https://github.com/SarthakMeher19/SAR-Terrain-Intelligence.git)
-cd SAR-Terrain-Intelligence
+pip install -r requirements.txt
+cd server
+echo "CORS_ORIGIN=http://localhost:3000" > .env
 ```
 ⚠️ Important: The model files are too large for GitHub.
-Please download generator_epoch_50.keras and classification.keras from [INSERT YOUR GOOGLE DRIVE LINK HERE] and place them in the server/models/ directory.
+Please download generator_epoch_50.keras and classification.keras from
+https://drive.google.com/drive/folders/1S2JegTj9M-TdvmLkPkOhdvlvco_ZfaHt?usp=drive_link 
+and place them in the server/models/ directory.
 
 Run the server:
 ```bash
@@ -144,10 +148,3 @@ Contributions are welcome! Please follow these steps:
 Distributed under the **MIT License**. See `LICENSE` for more information.
 
 ---
-
-## 👤 Author
-
-**Sarthak Meher**
-
-- [GitHub](https://github.com/SarthakMeher19)
-- [LinkedIn](https://www.linkedin.com/in/sarthak-meher/)
