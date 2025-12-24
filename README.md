@@ -64,3 +64,65 @@ SAR Image Classification & Colorization/
 │   ├── outputs/            # Generated colorized images
 │   └── uploads/            # Temporary storage for user uploaded files
 └── README.md               # Project Documentation
+```
+## ⚙️ Installation & Setup
+
+### Prerequisites
+
+* Node.js (v16+)
+* Python (v3.10+)
+* Git
+
+### 1. Clone the Repository
+
+```bash
+git clone [https://github.com/SarthakMeher19/SAR-Terrain-Intelligence.git](https://github.com/SarthakMeher19/SAR-Terrain-Intelligence.git)
+cd SAR-Terrain-Intelligence
+```
+### 2. Backend Setup
+
+Navigate to the server directory and set up the Python environment.
+```bash
+git clone [https://github.com/SarthakMeher19/SAR-Terrain-Intelligence.git](https://github.com/SarthakMeher19/SAR-Terrain-Intelligence.git)
+cd SAR-Terrain-Intelligence
+```
+⚠️ Important: The model files are too large for GitHub.
+Please download generator_epoch_50.keras and classification.keras from [INSERT YOUR GOOGLE DRIVE LINK HERE] and place them in the server/models/ directory.
+
+Run the server:
+```bash
+python app.py
+# Server will start on http://localhost:5000
+```
+### 3. Frontend Setup
+
+Open a new terminal and navigate to the client directory.
+```bash
+cd client
+
+# Install packages
+npm install
+
+# Start Development Server
+npm run dev
+
+```
+The application will launch at http://localhost:3000.
+
+## 📊 Evaluation Metrics
+
+The colorization model was evaluated after **50 epochs** of training on the **Sentinel-1 dataset**.
+
+| Metric | Score | Description |
+|------|------|-------------|
+| **PSNR** | 15.44 dB | Peak Signal-to-Noise Ratio (Higher is better) |
+| **SSIM** | 0.32 | Structural Similarity Index (Higher is better) |
+| **LPIPS** | 0.55 | Perceptual similarity (Lower is better) |
+
+> **Note:** GAN training is ongoing. Significant visual improvements are typically observed after **150+ epochs**.
+
+## 📸 Screenshots
+
+| Original SAR Input | Colorized Output | Classification Result |
+|------------------|----------------|----------------------|
+| ![SAR Input](images/sar_input.png) | ![Colorized Output](images/colorized_output.png) | **Grassland (99.7%)** |
