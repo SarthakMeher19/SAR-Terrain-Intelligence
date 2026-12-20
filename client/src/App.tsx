@@ -21,20 +21,22 @@ const App: React.FC = () => {
 
             toastId = toast.loading('Loading...');
 
-            const res = await axios.post(`${BASE_URL}/colorize`, formData, {
-                headers: {
-                    'Content-Type': 'multipart/form-data'
-                },
-                responseType: 'blob'
-            });
-
-            const formData2 = new FormData();
-            formData2.append('image', res.data);
-            const res2 = await axios.post(`${BASE_URL}/classify`, formData2, {
-                headers: {
-                    'Content-Type': 'multipart/form-data'
-                }
-            });
+            // Classify the ORIGINAL uploaded image. The classifier was trained
+            // on real SAR/optical tiles, not on GAN-colorized output, so
+            // classifying the colorized image gives wrong labels.
+            const [res, res2] = await Promise.all([
+                axios.post(`${BASE_URL}/colorize`, formData, {
+                    headers: {
+                        'Content-Type': 'multipart/form-data'
+                    },
+                    responseType: 'blob'
+                }),
+                axios.post(`${BASE_URL}/classify`, formData, {
+                    headers: {
+                        'Content-Type': 'multipart/form-data'
+                    }
+                })
+            ]);
 
             toast.success('Success');
 

@@ -386,11 +386,13 @@ if colorization_model is None:
 # -------------------- Preprocessing helpers --------------------
 def preprocess_for_classification(pil_img: Image.Image, size: int = SIZE) -> np.ndarray:
     """
-    Resize -> to-array -> scale to [0,1] -> expand dims
-    Adjust this if your model expects different preprocessing.
+    Resize -> to-array -> expand dims, keeping raw pixel values in [0, 255].
+    The ResNet50V2 transfer-learning model was trained on unscaled 0-255
+    pixels. Dividing by 255 here makes every image look almost black to the
+    model, which then predicts the same class ("grassland") for everything.
     """
     img = pil_img.resize((size, size))
-    arr = keras_image.img_to_array(img).astype("float32") / 255.0
+    arr = keras_image.img_to_array(img).astype("float32")
     arr = np.expand_dims(arr, axis=0)
     return arr
 
@@ -440,11 +442,11 @@ def classify():
         # Thread-safe predict
         with model_lock:
             preds = classification_model.predict(arr)
-        # handle logits or probabilities
-        if preds.ndim == 2 and preds.shape[1] >= 1:
-            probs = tf.nn.softmax(preds[0]).numpy()
-        else:
-            probs = np.asarray(preds).reshape(-1)
+        # The model already ends in a softmax layer; only apply softmax if the
+        # output does not look like a probability distribution (i.e. logits).
+        probs = np.asarray(preds[0] if preds.ndim == 2 else preds).reshape(-1)
+        if np.any(probs < 0) or not np.isclose(probs.sum(), 1.0, atol=1e-3):
+            probs = tf.nn.softmax(probs).numpy()
 
         top_index = int(np.argmax(probs))
         confidence = float(probs[top_index])
